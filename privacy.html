@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075e54">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23075e54'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E8%AF%8D%3C/text%3E%3C/svg%3E">
+<title>隐私政策 · 短词库</title>
+<style>
+:root{--green:#128c7e;--dark:#075e54;--mint:#e8f7f1;--bg:#f3f6f4;--card:#fff;--ink:#26332f;--muted:#718079;--line:#e3eae6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.doc{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+.dochead{display:flex;align-items:center;gap:12px;padding:16px 0 8px}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:var(--dark);color:#fff;font-size:20px;font-weight:700}
+h1{font-size:24px;margin:8px 0 4px;color:var(--dark)}
+h2{font-size:18px;margin:30px 0 8px;color:var(--dark);border-left:4px solid var(--green);padding-left:10px}
+h3{font-size:15px;margin:18px 0 6px;color:var(--dark)}
+p,li{color:#33413c}
+ul{padding-left:22px}
+a{color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:0 3px 14px #183b2b0d}
+.meta{color:var(--muted);font-size:13px;margin-top:4px}
+.nav{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 4px;font-size:14px}
+.nav a{text-decoration:none;font-weight:600}
+.notice{background:var(--mint);border:1px solid #bfe6d8;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--mint);color:var(--dark)}
+code{background:#eef3f1;padding:1px 5px;border-radius:4px;font-size:13px}
+footer.docfoot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer.docfoot a{margin-right:14px}
+</style>
+</head>
+<body>
+<div class="doc">
+<div class="dochead"><span class="logo" aria-hidden="true">词</span><div><strong>短词库 · Super Short Vocab</strong><div class="meta">单文件离线优先的中英德短词库工具</div></div></div>
+<nav class="nav"><a href="index.html">← 返回应用</a><a href="terms.html">服务条款</a></nav>
+
+<h1>隐私政策</h1>
+<p class="meta">生效日期：2026-12-14 &nbsp;·&nbsp; 最后更新：2026-12-14 &nbsp;·&nbsp; 适用站点：https://bzdk999999-lab.github.io/super-short-vocab/</p>
+
+<div class="notice">本政策与我们实际的功能和数据处理方式保持一致。<strong>本应用没有广告、没有用户行为分析、没有跟踪型 Cookie，也不会出售或出租你的任何数据。</strong></div>
+
+<h2>1. 概述</h2>
+<p>「短词库」（下称“本应用”）是一个中英德词汇管理工具。本应用默认以<strong>纯本地模式</strong>运行：你的词汇数据保存在你自己设备的浏览器中，不会上传到任何服务器。只有在<strong>你主动登录云端账号</strong>后，才会启用可选的云端同步功能（多设备同步、共享词库与成员协作）。</p>
+<p>本政策说明我们收集哪些信息、如何使用、如何存储与共享、保留多久，以及你如何访问、导出和删除这些信息。</p>
+
+<h2>2. 我们处理哪些信息</h2>
+
+<h3>2.1 本地模式（默认，无需登录）</h3>
+<p>你录入的词汇、分类、标签、收藏、学习清单、备注、使用历史、搜索历史、备份等，全部保存在<strong>你本机浏览器的 IndexedDB</strong>（数据库名 <code>short_vocab_rebuild_v1</code>）中。这些数据<strong>不会离开你的设备</strong>，我们也无法访问。</p>
+
+<h3>2.2 云端模式（你主动登录后）</h3>
+<p>登录后，以下信息会存储在我们使用的云端服务 Supabase（PostgreSQL）中：</p>
+<table>
+<tr><th>数据</th><th>内容</th><th>用途</th></tr>
+<tr><td>账号资料 <code>profiles</code></td><td>用户 ID、邮箱地址、角色（成员 / 管理员 / 超级管理员）</td><td>账号识别与权限控制</td></tr>
+<tr><td>共享词库 <code>workspace</code></td><td>共享的词汇、分类、标签等词库内容</td><td>供所有已授权成员同步使用</td></tr>
+<tr><td>个人数据 <code>member_data</code></td><td>你的收藏、私人分类/标签、使用与搜索历史、设置</td><td>仅对你本人可见并跨设备同步</td></tr>
+<tr><td>邀请信息 <code>invites</code></td><td>邀请码及其使用状态</td><td>管理员邀请新成员</td></tr>
+</table>
+<p>身份认证令牌（JWT 会话）保存在你浏览器本地存储中，用于维持登录状态，可随时通过「退出登录」清除。</p>
+
+<h3>2.3 我们不收集的信息</h3>
+<p>我们不使用任何统计分析、埋点、广告或跨站追踪 SDK；不收集设备指纹；不读取你的通讯录、短信、相册、麦克风或摄像头；本应用不会在后台收集与本工具功能无关的信息。</p>
+
+<h2>3. Google 用户信息（使用 Google 登录时）</h2>
+<div class="notice">本节依据 Google API Services User Data Policy（含 Limited Use 要求）说明我们对 Google 用户数据的处理。</div>
+<ul>
+<li><strong>获取范围：</strong>当你点击「使用 Google 登录」时，本应用仅请求登录所需的<strong>基础身份权限</strong>（<code>email</code>、<code>profile</code>、<code>openid</code>）。我们由此获得你的<strong>邮箱地址</strong>与基础账号标识，用于创建和识别你的账号。我们<strong>不会</strong>请求或访问 Gmail、Google Drive、Google 通讯录、日历、位置等任何其他 Google 服务的数据。</li>
+<li><strong>使用方式：</strong>Google 返回的邮箱与账号标识<strong>仅用于账号注册/登录与身份识别</strong>，并据此确定你在本应用中的角色与数据归属。我们不会将 Google 用户数据用于广告、画像、信用评估或任何与登录无关的用途。</li>
+<li><strong>存储：</strong>你的邮箱与用户标识存储在 Supabase（见第 4 节），通过 HTTPS 传输。我们<strong>不会获取或存储你的 Google 密码</strong>，登录过程完全由 Google 完成。</li>
+<li><strong>共享：</strong>我们<strong>不会</strong>将你的 Google 用户信息出售、出租或分享给任何第三方，除非为运行本服务所必需的托管服务商（Supabase、见第 5 节）或在法律要求的情况下。<strong>本应用对 Google 用户数据的使用遵守 Google API Services User Data Policy，包括 Limited Use 要求。</strong></li>
+<li><strong>撤回授权：</strong>你可以随时在 Google 账号的「安全性 → 第三方应用与您已授权的应用」中撤销对本应用的授权；撤销后你将无法再使用 Google 登录，但既有账号数据不会自动删除。</li>
+<li><strong>删除：</strong>如需删除通过 Google 登录创建的账号及其云端数据，请见第 8 节「账号注销机制」。</li>
+</ul>
+
+<h2>4. 信息如何存储与保护</h2>
+<ul>
+<li>本地数据存储在你设备的浏览器 IndexedDB 中。</li>
+<li>云端数据存储于 Supabase 托管的 PostgreSQL（区域：亚太-东北2 / ap-northeast-2），传输使用 HTTPS/TLS 加密。</li>
+<li>云端数据库启用了<strong>行级安全策略（Row Level Security, RLS）</strong>：普通成员只能读取共享词库与<strong>自己</strong>的个人数据，无法访问其他成员的个人数据；写入他人数据会被服务端拒绝。</li>
+<li>登录会话使用短时效 JWT 令牌并自动刷新。</li>
+<li>注册邮箱密码时，本应用会通过 Pwned Passwords（Have I Been Pwned 的 k-匿名接口）检查该密码是否曾出现在已知数据泄露中。检查时<strong>仅发送密码 SHA-1 哈希的前 5 位字符</strong>，完整密码<strong>永远不会离开你的浏览器</strong>。</li>
+</ul>
+
+<h2>5. 信息如何共享（第三方服务）</h2>
+<p>为实现上述功能，本应用会与以下第三方服务交互。我们仅在必要范围内使用它们：</p>
+<table>
+<tr><th>第三方</th><th>用途</th><th>涉及数据</th></tr>
+<tr><td>Supabase</td><td>账号认证与云端数据库托管</td><td>邮箱、用户 ID、角色、云端词库与个人数据</td></tr>
+<tr><td>Google（OAuth 登录）</td><td>第三方登录</td><td>基础身份（邮箱、账号标识）</td></tr>
+<tr><td>Google（Gmail SMTP）</td><td>发送邮箱验证码、邮箱验证与找回密码邮件</td><td>你的邮箱地址、邮件内容</td></tr>
+<tr><td>jsDelivr CDN</td><td>加载 Supabase 客户端脚本库</td><td>无个人数据（仅静态脚本请求）</td></tr>
+<tr><td>Pwned Passwords / Have I Been Pwned</td><td>检查密码是否被泄露</td><td>密码 SHA-1 前 5 位（k-匿名）</td></tr>
+</table>
+<p>除上述情形及法律强制要求外，我们不会向任何第三方出售、出租或共享你的个人信息。</p>
+
+<h2>6. 信息保留期限</h2>
+<p>云端数据在你账号存续期间保留。你退出登录或删除本地数据后，若云端仍存在你的账号数据，则继续保留直到你请求删除。账号删除后，相关云端数据将被删除或匿名化处理（见第 8 节）。</p>
+
+<h2>7. 你的权利</h2>
+<ul>
+<li><strong>访问与查看：</strong>登录后可在应用内查看你的云端个人数据。</li>
+<li><strong>更正：</strong>你可以在应用内随时修改词汇、分类、标签等。</li>
+<li><strong>导出：</strong>「管理中心 → 导出完整数据」可将你的全部词汇及相关设置导出为 JSON 文件；「批量管理 → 导出选中」可导出选中条目。</li>
+<li><strong>本地删除：</strong>清除浏览器网站数据即可删除本机全部数据；退出登录会清除本机保存的会话与私人数据。</li>
+<li><strong>云端删除：</strong>见第 8 节。</li>
+</ul>
+
+<h2>8. 账号注销机制</h2>
+<p>本应用<strong>当前未提供自助一键注销按钮</strong>。如需注销账号并删除云端数据，请通过下方联系方式提交申请：</p>
+<ul>
+<li>请发送邮件至 <a href="mailto:bzdk888888@gmail.com">bzdk888888@gmail.com</a>，注明你用于登录的邮箱地址（或 Google 账号邮箱）。</li>
+<li>我们在核实身份后，将删除你的账号及其关联的云端个人数据（<code>profiles</code> / <code>member_data</code>）。若你属于共享词库成员，已合并进共享词库的内容可能仍保留。</li>
+<li>本地数据由你自行控制，可随时通过清除浏览器数据删除。</li>
+</ul>
+<p>如需删除通过 Google 登录产生的数据，建议同时在第 3 节所述位置撤销 Google 授权。</p>
+
+<h2>9. 儿童隐私</h2>
+<p>本应用不面向 13 岁（或你所在司法辖区规定的更低/更高年龄）以下儿童，我们不会有意收集儿童的个人信息。</p>
+
+<h2>10. 政策变更</h2>
+<p>我们可能会不时更新本政策。重大变更将在本页面更新「最后更新」日期。继续使用本应用即表示你接受更新后的政策。</p>
+
+<h2>11. 联系方式</h2>
+<p>如对本隐私政策或你的数据有任何问题、请求或投诉，请联系：<a href="mailto:bzdk888888@gmail.com">bzdk888888@gmail.com</a></p>
+
+<h2>English Summary (Key Points)</h2>
+<ul>
+<li>By default, all data stays in your browser (IndexedDB) and never leaves your device.</li>
+<li>Cloud sync is optional and only after you sign in. Cloud data is stored in Supabase (PostgreSQL) with Row Level Security.</li>
+<li>Sign in with Google requests only basic identity scopes (<code>email profile openid</code>). We use your email/account identifier solely for authentication. We never access Gmail, Drive, Contacts or other Google services.</li>
+<li>We do not sell or share your data with third parties, except necessary processors (Supabase hosting, Google OAuth/SMTP, jsDelivr CDN, Pwned Passwords check which sends only the first 5 chars of the password hash). No ads, no analytics, no tracking cookies.</li>
+<li>We comply with the Google API Services User Data Policy, including the Limited Use requirements.</li>
+<li>To delete your account and cloud data, email <a href="mailto:bzdk888888@gmail.com">bzdk888888@gmail.com</a> (no self-service deletion button currently).</li>
+</ul>
+
+<footer class="docfoot">
+<a href="index.html">返回应用</a><a href="terms.html">服务条款</a><a href="privacy.html">隐私政策</a>
+<div style="margin-top:8px">© 2026 短词库 Super Short Vocab</div>
+</footer>
+</div>
+</body>
+</html>

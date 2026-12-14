@@ -2,6 +2,7 @@
 
 单文件离线优先的中英德短词库工具，支持 Supabase 云端账号同步与多设备协作。
 
+- 线上地址（HTTPS，GitHub Pages）：https://bzdk999999-lab.github.io/super-short-vocab/
 - 本地离线版：直接打开 `index.html`（IndexedDB 本地存储，无需注册）。
 - 云端同步版：登录后可跨设备同步、成员权限隔离、共享词库乐观并发同步。
 
